@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getUsers } from '../utils/api';
+import { getUserById } from '../utils/api';
 import { SkeletonDetail } from '../components/Skeleton';
 import './UserDetailPage.css';
 
@@ -46,7 +46,7 @@ export default function UserDetailPage() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    getUsers(id)
+    getUserById(id)
       .then(setUser)
       .catch(e => setError(e.message))
       .finally(() => setLoading(false));
